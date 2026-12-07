@@ -1,4 +1,4 @@
-const CACHE = "tft-scout-s19-v2";
+const CACHE = "tft-scout-s19-v3";
 const ASSETS = ["./", "./index.html", "./detailed.html", "./manifest.webmanifest"];
 
 self.addEventListener("install", (e) => {
@@ -20,13 +20,12 @@ self.addEventListener("fetch", (e) => {
   const url = new URL(e.request.url);
   if (url.origin !== location.origin) return;
   e.respondWith(
-    caches.match(e.request).then((cached) =>
-      cached ||
-      fetch(e.request).then((res) => {
+    fetch(e.request)
+      .then((res) => {
         const copy = res.clone();
         caches.open(CACHE).then((c) => c.put(e.request, copy));
         return res;
       })
-    )
+      .catch(() => caches.match(e.request))
   );
 });
