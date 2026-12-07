@@ -1,5 +1,5 @@
-const CACHE = "tft-scout-s19-v1";
-const ASSETS = ["./", "./index.html", "./manifest.webmanifest"];
+const CACHE = "tft-scout-s19-v2";
+const ASSETS = ["./", "./index.html", "./detailed.html", "./manifest.webmanifest"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)));
